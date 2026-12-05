@@ -1,0 +1,14 @@
+{
+  "max_parallel": 3,
+  "pools": {"database": 1, "canary": 2, "edge": 2},
+  "releases": [
+    {"id": "expand-order-schema", "pool": "database", "slots": 1, "needs": []},
+    {"id": "expand-search-index", "pool": "database", "slots": 1, "needs": []},
+    {"id": "checkout-api", "pool": "canary", "slots": 2, "needs": ["expand-order-schema"]},
+    {"id": "search-api", "pool": "canary", "slots": 1, "needs": ["expand-search-index"]},
+    {"id": "checkout-web", "pool": "edge", "slots": 1, "needs": ["checkout-api"]},
+    {"id": "catalog-web", "pool": "edge", "slots": 1, "needs": ["search-api"]},
+    {"id": "status-page", "pool": "edge", "slots": 1, "needs": []},
+    {"id": "switch-checkout-traffic", "pool": "edge", "slots": 2, "needs": ["checkout-web"]}
+  ]
+}
